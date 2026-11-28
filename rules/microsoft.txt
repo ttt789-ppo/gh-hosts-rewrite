@@ -1,11 +1,11 @@
 # source: microsoft
 # AdGuard Home >= v0.107
 
-||login.live.com^$dnsrewrite=20.190.190.194
-||login.live.com^$dnsrewrite=40.126.62.130
-||account.live.com^$dnsrewrite=20.190.151.8
-||account.live.com^$dnsrewrite=20.190.151.7
+||login.live.com^$dnsrewrite=20.190.151.8
+||login.live.com^$dnsrewrite=20.190.151.131
+||account.live.com^$dnsrewrite=20.190.151.134
+||account.live.com^$dnsrewrite=20.190.151.132
 ||onedrive.live.com^$dnsrewrite=13.107.137.11
 ||onedrive.live.com^$dnsrewrite=13.107.139.11
 ||skyapi.onedrive.live.com^$dnsrewrite=150.171.22.11
-||storeedgefd.dsx.mp.microsoft.com^$dnsrewrite=23.77.2.134
+||storeedgefd.dsx.mp.microsoft.com^$dnsrewrite=23.61.214.101
