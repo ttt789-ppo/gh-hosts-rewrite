@@ -137,6 +137,16 @@ def from_dns(src):
     return out
 
 
+def from_pins(src):
+    out = []
+    for d, ips in src["pins"].items():
+        if isinstance(ips, str):
+            ips = [ips]
+        for ip in ips:
+            out.append((d, ip))
+    return out
+
+
 def main():
     RULES.mkdir(exist_ok=True)
     cfg = json.loads((ROOT / "sources.json").read_text())
@@ -146,7 +156,12 @@ def main():
         if name.startswith("_") or not src.get("enabled", True):
             continue
         try:
-            pairs = from_hosts(src) if src["type"] == "hosts" else from_dns(src)
+            if src["type"] == "hosts":
+                pairs = from_hosts(src)
+            elif src["type"] == "pins":
+                pairs = from_pins(src)
+            else:
+                pairs = from_dns(src)
         except Exception as e:
             print("!! %s 失败: %s" % (name, e))
             continue
@@ -176,11 +191,12 @@ def main():
         "# 全部启用源合并 | /etc/hosts 格式\n"
         + "\n".join(hosts_lines) + "\n")
 
+    pure = [l for l in merged if l.startswith("||")]
     rw = [{"domain": l.split("^")[0][2:], "answer": l.split("=")[-1]}
-          for l in merged]
+          for l in pure]
     (ROOT / "rewrites.json").write_text(
         json.dumps(rw, indent=1, ensure_ascii=False) + "\n")
-    print("合计 %d 条（去重后 %d 条）" % (total, len(merged)))
+    print("合计 %d 条（去重后 %d 条）" % (total, len(pure)))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,7 @@
+# source: google-fonts
+# AdGuard Home >= v0.107
+
+||fonts.googleapis.com^$dnsrewrite=58.254.149.161
+||fonts.gstatic.com^$dnsrewrite=58.254.149.226
+||www.gstatic.com^$dnsrewrite=58.254.149.226
+||dl.google.com^$dnsrewrite=58.254.149.161

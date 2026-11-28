@@ -78,6 +78,27 @@
       "t.me"
     ]
   },
+  "google-fonts": {
+    "type": "pins",
+    "note": "实测可通的 Google 国内边缘节点；IP 失效时改这里",
+    "pins": {
+      "fonts.googleapis.com": "58.254.149.161",
+      "fonts.gstatic.com": "58.254.149.226",
+      "www.gstatic.com": "58.254.149.226",
+      "dl.google.com": "58.254.149.161"
+    }
+  },
+  "google-fcm": {
+    "type": "pins",
+    "note": "FCM 走 5228 端口；fcm.googleapis.com 与 firebaseinstallations 实测不通，不写死",
+    "pins": {
+      "mtalk.google.com": "74.125.142.188",
+      "alt1-mtalk.google.com": "142.250.101.188",
+      "alt2-mtalk.google.com": "192.179.30.188",
+      "alt3-mtalk.google.com": "172.217.216.188",
+      "mtalk4.google.com": "142.250.99.188"
+    }
+  },
   "bilibili": {
     "type": "dns",
     "enabled": false,
