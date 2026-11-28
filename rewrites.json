@@ -57,35 +57,35 @@
  },
  {
   "domain": "raw.githubusercontent.com",
-  "answer": "185.199.111.133"
+  "answer": "185.199.110.133"
  },
  {
   "domain": "raw.githubusercontent.com",
-  "answer": "185.199.110.133"
- },
- {
-  "domain": "objects.githubusercontent.com",
-  "answer": "185.199.110.133"
+  "answer": "185.199.108.133"
  },
  {
   "domain": "objects.githubusercontent.com",
   "answer": "185.199.109.133"
  },
  {
-  "domain": "media.githubusercontent.com",
-  "answer": "185.199.110.133"
- },
- {
-  "domain": "media.githubusercontent.com",
-  "answer": "185.199.108.133"
- },
- {
-  "domain": "camo.githubusercontent.com",
+  "domain": "objects.githubusercontent.com",
   "answer": "185.199.111.133"
  },
  {
+  "domain": "media.githubusercontent.com",
+  "answer": "185.199.110.133"
+ },
+ {
+  "domain": "media.githubusercontent.com",
+  "answer": "185.199.109.133"
+ },
+ {
   "domain": "camo.githubusercontent.com",
   "answer": "185.199.110.133"
+ },
+ {
+  "domain": "camo.githubusercontent.com",
+  "answer": "185.199.108.133"
  },
  {
   "domain": "avatars.githubusercontent.com",
@@ -97,47 +97,47 @@
  },
  {
   "domain": "store.steampowered.com",
-  "answer": "23.221.242.94"
+  "answer": "184.29.36.172"
  },
  {
   "domain": "api.steampowered.com",
-  "answer": "23.48.104.58"
+  "answer": "23.223.241.143"
  },
  {
   "domain": "api.steampowered.com",
-  "answer": "23.55.176.200"
+  "answer": "23.223.241.133"
  },
  {
   "domain": "steamcommunity.com",
-  "answer": "23.221.241.18"
+  "answer": "184.29.30.218"
  },
  {
   "domain": "help.steampowered.com",
-  "answer": "184.25.45.231"
+  "answer": "23.204.167.126"
  },
  {
   "domain": "cdn.akamai.steamstatic.com",
-  "answer": "23.15.3.13"
+  "answer": "23.220.162.213"
  },
  {
   "domain": "cdn.akamai.steamstatic.com",
-  "answer": "23.15.3.10"
+  "answer": "23.220.162.219"
  },
  {
   "domain": "login.live.com",
-  "answer": "20.190.151.69"
+  "answer": "20.190.135.17"
  },
  {
   "domain": "login.live.com",
-  "answer": "20.190.151.6"
+  "answer": "40.126.28.12"
  },
  {
   "domain": "account.live.com",
-  "answer": "20.190.151.133"
+  "answer": "20.190.157.2"
  },
  {
   "domain": "account.live.com",
-  "answer": "20.190.151.8"
+  "answer": "40.126.29.9"
  },
  {
   "domain": "onedrive.live.com",
@@ -153,23 +153,23 @@
  },
  {
   "domain": "storeedgefd.dsx.mp.microsoft.com",
-  "answer": "23.221.242.165"
- },
- {
-  "domain": "www.cloudflare.com",
-  "answer": "104.16.123.96"
+  "answer": "23.204.165.215"
  },
  {
   "domain": "www.cloudflare.com",
   "answer": "104.16.124.96"
  },
  {
-  "domain": "developers.cloudflare.com",
-  "answer": "104.16.6.189"
+  "domain": "www.cloudflare.com",
+  "answer": "104.16.123.96"
  },
  {
   "domain": "developers.cloudflare.com",
   "answer": "104.16.5.189"
+ },
+ {
+  "domain": "developers.cloudflare.com",
+  "answer": "104.16.3.189"
  },
  {
   "domain": "dash.cloudflare.com",
@@ -181,26 +181,26 @@
  },
  {
   "domain": "registry-1.docker.io",
-  "answer": "32.199.5.18"
+  "answer": "52.4.168.198"
  },
  {
   "domain": "registry-1.docker.io",
-  "answer": "184.197.245.234"
- },
- {
-  "domain": "auth.docker.io",
-  "answer": "172.64.144.78"
+  "answer": "54.235.137.156"
  },
  {
   "domain": "auth.docker.io",
   "answer": "104.18.43.178"
  },
  {
-  "domain": "index.docker.io",
-  "answer": "32.199.5.18"
+  "domain": "auth.docker.io",
+  "answer": "172.64.144.78"
  },
  {
   "domain": "index.docker.io",
-  "answer": "100.51.157.111"
+  "answer": "3.213.195.155"
+ },
+ {
+  "domain": "index.docker.io",
+  "answer": "100.26.133.58"
  }
 ]
