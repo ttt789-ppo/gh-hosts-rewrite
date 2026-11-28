@@ -33,7 +33,7 @@
  },
  {
   "domain": "github.com",
-  "answer": "20.6.7.17"
+  "answer": "20.205.243.166"
  },
  {
   "domain": "github.githubassets.com",
@@ -49,11 +49,15 @@
  },
  {
   "domain": "raw.githubusercontent.com",
-  "answer": "185.199.111.133"
+  "answer": "185.199.110.133"
  },
  {
   "domain": "education.github.com",
   "answer": "140.82.113.21"
+ },
+ {
+  "domain": "raw.githubusercontent.com",
+  "answer": "185.199.111.133"
  },
  {
   "domain": "raw.githubusercontent.com",
