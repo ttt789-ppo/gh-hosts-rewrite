@@ -179,6 +179,18 @@ def from_dns(src):
     return out
 
 
+def load_local_pins():
+    """pins.json 由国内执行环境（阿里云函数等）写入，优先级最高"""
+    p = ROOT / "pins.json"
+    if not p.exists():
+        return {}
+    try:
+        d = json.loads(p.read_text())
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
 def from_pins(src):
     out = []
     for d, ips in src["pins"].items():
@@ -216,6 +228,9 @@ def main():
                             print("  ECS %-24s -> %s" % (d, ip))
                     if fixed:
                         pairs = [(d, fixed.get(d, ip)) for d, ip in pairs]
+                local = load_local_pins()
+                if local:
+                    pairs = [(d, local.get(d, ip)) for d, ip in pairs]
             elif src["type"] == "pins":
                 pairs = from_pins(src)
             else:
