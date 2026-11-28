@@ -57,19 +57,19 @@
  },
  {
   "domain": "raw.githubusercontent.com",
-  "answer": "185.199.108.133"
- },
- {
-  "domain": "objects.githubusercontent.com",
-  "answer": "185.199.109.133"
+  "answer": "185.199.110.133"
  },
  {
   "domain": "objects.githubusercontent.com",
   "answer": "185.199.111.133"
  },
  {
+  "domain": "objects.githubusercontent.com",
+  "answer": "185.199.109.133"
+ },
+ {
   "domain": "media.githubusercontent.com",
-  "answer": "185.199.110.133"
+  "answer": "185.199.111.133"
  },
  {
   "domain": "media.githubusercontent.com",
@@ -77,11 +77,11 @@
  },
  {
   "domain": "camo.githubusercontent.com",
-  "answer": "185.199.110.133"
+  "answer": "185.199.111.133"
  },
  {
   "domain": "camo.githubusercontent.com",
-  "answer": "185.199.109.133"
+  "answer": "185.199.108.133"
  },
  {
   "domain": "avatars.githubusercontent.com",
@@ -89,6 +89,6 @@
  },
  {
   "domain": "avatars.githubusercontent.com",
-  "answer": "185.199.109.133"
+  "answer": "185.199.111.133"
  }
 ]
