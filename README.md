@@ -123,26 +123,3 @@ CDN 类域名（Steam、微软、B 站）的 A 记录本身随时间轮换，写
 RESOLVER=udp:127.0.0.1 python3 gen_rewrites.py   # 走本机 ADH 解析
 RESOLVER=doh python3 gen_rewrites.py            # 走 DoH
 ```
-## 云端按广东出口测速（可选）
-
-GitHub Actions 的 runner 在美国/欧洲，测不出广东延迟。要按广东出口测速，
-需要一个**部署在广东**的执行环境。最省事的是阿里云函数计算：
-
-1. 控制台 → 函数计算 → 创建函数
-2. **地域选 华南1（深圳）** ← 关键，出口在广东
-3. 运行环境 `Python 3.10`，函数入口 `index.handler`
-4. 把 `cloud/index.py` 的内容贴进在线编辑器
-5. 超时 `60 秒`，内存 `128 MB`
-6. 环境变量 `GH_TOKEN` = 有 repo 权限的 GitHub PAT
-7. 触发器 → 定时触发器 → `0 0 4 * * *`（每天 04:00）
-
-函数会把测速结果写进仓库根目录的 `pins.json`，形如：
-
-```json
-{ "github.com": "20.205.243.166", "api.github.com": "20.205.243.168" }
-```
-
-`gen_rewrites.py` 读到 `pins.json` 会用其中的 IP 覆盖 hellogithub 的值，
-Actions 下一次同步就生效。没有 `pins.json` 时行为不变，等于没部署。
-
-腾讯云 SCF（选广州地域）同样可用，代码不用改。
