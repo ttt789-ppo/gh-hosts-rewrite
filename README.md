@@ -73,6 +73,36 @@ https://purge.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt
 - 手机开着**私有 DNS / DoT** 会绕过 ADH，规则不生效
 - 手机走**代理**时，rewrite 会让域名钉死直连、不进代理，可能反而破坏分流
 
+
+## 本地测速（广东出口）
+
+`probe.py` 会按**运行机器自己的网络出口**测速，选出该线路最快的 GitHub 入口 IP。
+
+**必须在手机上跑**。GitHub Actions 的 runner 在美国，测出来的排名对国内没有参考意义。
+
+```bash
+python3 probe.py           # 打印报告，并写 probe-report.md
+python3 probe.py --json    # 只输出建议的 pins 片段
+```
+
+候选来自：本地 DNS（127.0.0.1，即 ADH）→ 取不到再用 DoH（阿里 / DNSPod / Google）
+→ 叠加内置已知入口 IP → 再叠 hellogithub 的对照值。
+测速方式是 TCP 443 连 3 次取中位数，不用 ICMP（GitHub 多数 IP 禁 ping）。
+
+2025-11 在广东电信直连实测（3 次中位）：
+
+| 域名 | 最快 IP | 延迟 | hellogithub 给的 | 延迟 |
+| --- | --- | --- | --- | --- |
+| github.com | 20.205.243.166 | 105 ms | 20.247.166.64 | 111 ms |
+| api.github.com | 20.247.166.64 | 102 ms | 20.205.243.168 | 103 ms |
+| codeload.github.com | 20.247.166.64 | 98 ms | 20.247.166.65 | 103 ms |
+| gist.github.com | 57.155.223.240 | 67 ms | 57.155.223.240 | 67 ms |
+| raw.githubusercontent.com | **185.199.111.133** | **195 ms** | 185.199.109.133 | 257 ms |
+
+结论：hellogithub 的值基本已经在最优区间（差 6 ms 以内），只有 Fastly 那组
+（raw / objects / avatars）它没测，`185.199.111.133` 比它给的 `109.133` 快 62 ms，
+所以 `github-cdn` 用 pins 手工指定，不跟它走。
+
 ## 加源（可选）
 
 `sources.json` 支持三种类型：
