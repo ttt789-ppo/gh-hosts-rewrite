@@ -1,0 +1,62 @@
+{
+  "_note": "每个 key 生成 rules/<key>.txt，ADH 里逐个加 URL 即可单独开关",
+  "github": {
+    "type": "hosts",
+    "url": "https://raw.hellogithub.com/hosts",
+    "keep": ["github.com", "githubusercontent.com", "githubassets.com", "ghcr.io", "github.dev", "githubapp.com"],
+    "drop": ["avatars", "camo", "objects", "collector", "media", "user-images"]
+  },
+  "github-cdn": {
+    "type": "dns",
+    "max_ip": 2,
+    "domains": [
+      "raw.githubusercontent.com",
+      "objects.githubusercontent.com",
+      "media.githubusercontent.com",
+      "camo.githubusercontent.com",
+      "avatars.githubusercontent.com"
+    ]
+  },
+  "steam": {
+    "type": "dns",
+    "max_ip": 2,
+    "domains": [
+      "store.steampowered.com",
+      "api.steampowered.com",
+      "steamcommunity.com",
+      "help.steampowered.com",
+      "cdn.akamai.steamstatic.com"
+    ]
+  },
+  "microsoft": {
+    "type": "dns",
+    "max_ip": 2,
+    "domains": [
+      "login.live.com",
+      "account.live.com",
+      "onedrive.live.com",
+      "skyapi.onedrive.live.com",
+      "storeedgefd.dsx.mp.microsoft.com"
+    ]
+  },
+  "cloudflare": {
+    "type": "dns",
+    "max_ip": 2,
+    "domains": [
+      "www.cloudflare.com",
+      "developers.cloudflare.com",
+      "dash.cloudflare.com"
+    ]
+  },
+  "bilibili": {
+    "type": "dns",
+    "enabled": false,
+    "max_ip": 1,
+    "note": "B 站是多线 CDN，写死单一 IP 会让跨省调度失效、视频反而更慢，默认关闭",
+    "domains": [
+      "www.bilibili.com",
+      "api.bilibili.com",
+      "app.bilibili.com"
+    ]
+  }
+}

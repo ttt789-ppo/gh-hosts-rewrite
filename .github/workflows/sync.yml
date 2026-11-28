@@ -1,4 +1,4 @@
-name: sync-gh-hosts
+name: sync-rules
 
 on:
   schedule:

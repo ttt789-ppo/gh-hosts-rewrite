@@ -1,0 +1,10 @@
+# source: steam
+# AdGuard Home >= v0.107
+
+||store.steampowered.com^$dnsrewrite=23.15.142.182
+||api.steampowered.com^$dnsrewrite=23.33.126.18
+||api.steampowered.com^$dnsrewrite=23.33.126.9
+||steamcommunity.com^$dnsrewrite=23.15.140.216
+||help.steampowered.com^$dnsrewrite=184.87.106.51
+||cdn.akamai.steamstatic.com^$dnsrewrite=23.49.104.54
+||cdn.akamai.steamstatic.com^$dnsrewrite=23.49.104.56
