@@ -230,7 +230,18 @@ def main():
                         pairs = [(d, fixed.get(d, ip)) for d, ip in pairs]
                 local = load_local_pins()
                 if local:
-                    pairs = [(d, local.get(d, ip)) for d, ip in pairs]
+                    expanded = []
+                    for d, ip in pairs:
+                        v = local.get(d)
+                        if isinstance(v, str):
+                            expanded.append((d, v))
+                        elif isinstance(v, (list, tuple)) and v:
+                            for x in v:
+                                if isinstance(x, str):
+                                    expanded.append((d, x))
+                        else:
+                            expanded.append((d, ip))
+                    pairs = expanded
             elif src["type"] == "pins":
                 pairs = from_pins(src)
             else:
@@ -240,6 +251,10 @@ def main():
             continue
         if not pairs:
             print("!! %s 结果为空，跳过" % name)
+            continue
+        pairs = [(str(h), str(ip)) for h, ip in pairs if isinstance(h, str) and isinstance(ip, str)]
+        if not pairs:
+            print("!! %s 清洗后为空，跳过" % name)
             continue
         body = ["||%s^$dnsrewrite=%s" % (h, ip) for h, ip in pairs]
         (RULES / ("%s.txt" % name)).write_text(
