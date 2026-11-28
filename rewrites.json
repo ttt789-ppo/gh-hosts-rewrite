@@ -57,83 +57,87 @@
  },
  {
   "domain": "raw.githubusercontent.com",
+  "answer": "185.199.111.133"
+ },
+ {
+  "domain": "raw.githubusercontent.com",
   "answer": "185.199.109.133"
  },
  {
   "domain": "objects.githubusercontent.com",
-  "answer": "185.199.110.133"
- },
- {
-  "domain": "objects.githubusercontent.com",
-  "answer": "185.199.111.133"
- },
- {
-  "domain": "media.githubusercontent.com",
   "answer": "185.199.108.133"
  },
  {
-  "domain": "media.githubusercontent.com",
-  "answer": "185.199.109.133"
+  "domain": "objects.githubusercontent.com",
+  "answer": "185.199.110.133"
  },
  {
-  "domain": "camo.githubusercontent.com",
+  "domain": "media.githubusercontent.com",
+  "answer": "185.199.111.133"
+ },
+ {
+  "domain": "media.githubusercontent.com",
   "answer": "185.199.110.133"
  },
  {
   "domain": "camo.githubusercontent.com",
+  "answer": "185.199.108.133"
+ },
+ {
+  "domain": "camo.githubusercontent.com",
   "answer": "185.199.109.133"
+ },
+ {
+  "domain": "avatars.githubusercontent.com",
+  "answer": "185.199.108.133"
  },
  {
   "domain": "avatars.githubusercontent.com",
   "answer": "185.199.111.133"
  },
  {
-  "domain": "avatars.githubusercontent.com",
-  "answer": "185.199.109.133"
- },
- {
   "domain": "store.steampowered.com",
-  "answer": "23.15.142.182"
+  "answer": "184.28.10.177"
  },
  {
   "domain": "api.steampowered.com",
-  "answer": "23.33.126.18"
+  "answer": "23.216.147.232"
  },
  {
   "domain": "api.steampowered.com",
-  "answer": "23.33.126.9"
+  "answer": "23.216.147.240"
  },
  {
   "domain": "steamcommunity.com",
-  "answer": "23.15.140.216"
+  "answer": "184.30.152.223"
  },
  {
   "domain": "help.steampowered.com",
-  "answer": "184.87.106.51"
+  "answer": "23.5.15.124"
  },
  {
   "domain": "cdn.akamai.steamstatic.com",
-  "answer": "23.49.104.54"
+  "answer": "23.44.175.81"
  },
  {
   "domain": "cdn.akamai.steamstatic.com",
-  "answer": "23.49.104.56"
+  "answer": "23.44.175.70"
  },
  {
   "domain": "login.live.com",
-  "answer": "20.190.190.194"
+  "answer": "20.190.151.68"
  },
  {
   "domain": "login.live.com",
-  "answer": "40.126.62.130"
+  "answer": "20.190.151.69"
+ },
+ {
+  "domain": "account.live.com",
+  "answer": "20.190.151.132"
  },
  {
   "domain": "account.live.com",
   "answer": "20.190.151.8"
- },
- {
-  "domain": "account.live.com",
-  "answer": "20.190.151.7"
  },
  {
   "domain": "onedrive.live.com",
@@ -149,7 +153,7 @@
  },
  {
   "domain": "storeedgefd.dsx.mp.microsoft.com",
-  "answer": "23.77.2.134"
+  "answer": "23.36.22.100"
  },
  {
   "domain": "www.cloudflare.com",
@@ -161,18 +165,18 @@
  },
  {
   "domain": "developers.cloudflare.com",
-  "answer": "104.16.2.189"
+  "answer": "104.16.6.189"
  },
  {
   "domain": "developers.cloudflare.com",
-  "answer": "104.16.3.189"
- },
- {
-  "domain": "dash.cloudflare.com",
-  "answer": "104.17.110.184"
+  "answer": "104.16.5.189"
  },
  {
   "domain": "dash.cloudflare.com",
   "answer": "104.17.111.184"
+ },
+ {
+  "domain": "dash.cloudflare.com",
+  "answer": "104.17.110.184"
  }
 ]
