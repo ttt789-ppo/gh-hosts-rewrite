@@ -1,13 +1,13 @@
 # source: github-cdn
 # AdGuard Home >= v0.107
 
-||raw.githubusercontent.com^$dnsrewrite=185.199.108.133
 ||raw.githubusercontent.com^$dnsrewrite=185.199.109.133
-||objects.githubusercontent.com^$dnsrewrite=185.199.110.133
+||raw.githubusercontent.com^$dnsrewrite=185.199.108.133
+||objects.githubusercontent.com^$dnsrewrite=185.199.109.133
 ||objects.githubusercontent.com^$dnsrewrite=185.199.111.133
-||media.githubusercontent.com^$dnsrewrite=185.199.108.133
+||media.githubusercontent.com^$dnsrewrite=185.199.110.133
 ||media.githubusercontent.com^$dnsrewrite=185.199.109.133
 ||camo.githubusercontent.com^$dnsrewrite=185.199.110.133
 ||camo.githubusercontent.com^$dnsrewrite=185.199.109.133
-||avatars.githubusercontent.com^$dnsrewrite=185.199.111.133
+||avatars.githubusercontent.com^$dnsrewrite=185.199.108.133
 ||avatars.githubusercontent.com^$dnsrewrite=185.199.109.133
