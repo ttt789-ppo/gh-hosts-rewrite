@@ -33,19 +33,15 @@
  },
  {
   "domain": "raw.githubusercontent.com",
-  "answer": "185.199.110.133"
- },
- {
-  "domain": "raw.githubusercontent.com",
   "answer": "185.199.111.133"
- },
- {
-  "domain": "education.github.com",
-  "answer": "140.82.114.21"
  },
  {
   "domain": "raw.githubusercontent.com",
   "answer": "185.199.108.133"
+ },
+ {
+  "domain": "education.github.com",
+  "answer": "140.82.114.21"
  },
  {
   "domain": "objects.githubusercontent.com",

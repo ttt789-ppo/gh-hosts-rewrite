@@ -23,14 +23,18 @@ TOKEN = os.environ.get("GH_TOKEN", "")
 
 # 要测的域名 + 必须包含的候选（DoH 不一定返回）
 TARGETS = {
-    "github.com": ["20.247.166.64", "20.205.243.166",
-                   "140.82.112.3", "140.82.113.3", "140.82.114.3"],
-    "api.github.com": ["20.205.243.168", "20.247.166.64",
-                       "140.82.112.6", "140.82.113.6"],
-    "codeload.github.com": ["20.247.166.65", "140.82.112.10", "140.82.113.10"],
-    "gist.github.com": ["57.155.223.240", "20.247.166.64"],
+    # 只测 Fastly 这组：主站域名已从规则排除（Azure 入口时通时断），
+    # 这里测的是图片/Release 下载用的 CDN，IP 固定 4 个，选中意义明确。
     "raw.githubusercontent.com": ["185.199.108.133", "185.199.109.133",
                                   "185.199.110.133", "185.199.111.133"],
+    "objects.githubusercontent.com": ["185.199.108.133", "185.199.109.133",
+                                      "185.199.110.133", "185.199.111.133"],
+    "media.githubusercontent.com": ["185.199.108.133", "185.199.109.133",
+                                    "185.199.110.133", "185.199.111.133"],
+    "camo.githubusercontent.com": ["185.199.108.133", "185.199.109.133",
+                                   "185.199.110.133", "185.199.111.133"],
+    "avatars.githubusercontent.com": ["185.199.108.133", "185.199.109.133",
+                                      "185.199.110.133", "185.199.111.133"],
 }
 
 
@@ -55,8 +59,9 @@ def ping(ip, port=443, n=3, timeout=2.0):
             lat.append(None)
         finally:
             s.close()
-    ok = [x for x in lat if x is not None]
-    return statistics.median(ok) if ok else None
+    if any(x is None for x in lat):
+        return None          # 有一次失败就判为不稳定，宁可不用
+    return statistics.median(lat)
 
 
 def gh(path, method="GET", body=None):

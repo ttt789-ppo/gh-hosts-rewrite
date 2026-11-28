@@ -9,11 +9,10 @@
 ||github.githubassets.com^$dnsrewrite=185.199.108.215
 ||live.github.com^$dnsrewrite=140.82.113.25
 ||pipelines.actions.githubusercontent.com^$dnsrewrite=13.107.42.16
-||raw.githubusercontent.com^$dnsrewrite=185.199.110.133
 ||raw.githubusercontent.com^$dnsrewrite=185.199.111.133
-||education.github.com^$dnsrewrite=140.82.114.21
-# ------ github-cdn (10) ------
 ||raw.githubusercontent.com^$dnsrewrite=185.199.108.133
+||education.github.com^$dnsrewrite=140.82.114.21
+# ------ github-cdn (12) ------
 ||objects.githubusercontent.com^$dnsrewrite=185.199.110.133
 ||objects.githubusercontent.com^$dnsrewrite=185.199.111.133
 ||media.githubusercontent.com^$dnsrewrite=185.199.108.133

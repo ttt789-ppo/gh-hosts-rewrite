@@ -221,30 +221,8 @@ def main():
         try:
             if src["type"] == "hosts":
                 pairs = from_hosts(src)
-                ecs_domains = cfg.get("_ecs", {}).get("domains", [])
-                if ecs_domains:
-                    fixed = {}
-                    for d in ecs_domains:
-                        ip = ecs_pick(d)
-                        if ip:
-                            fixed[d] = ip
-                            print("  ECS %-24s -> %s" % (d, ip))
-                    if fixed:
-                        pairs = [(d, fixed.get(d, ip)) for d, ip in pairs]
-                local = load_local_pins()
-                if local:
-                    expanded = []
-                    for d, ip in pairs:
-                        v = local.get(d)
-                        if isinstance(v, str):
-                            expanded.append((d, v))
-                        elif isinstance(v, (list, tuple)) and v:
-                            for x in v:
-                                if isinstance(x, str):
-                                    expanded.append((d, x))
-                        else:
-                            expanded.append((d, ip))
-                    pairs = expanded
+
+
             elif src["type"] == "pins":
                 pairs = from_pins(src)
             else:
@@ -255,7 +233,21 @@ def main():
         if not pairs:
             print("!! %s 结果为空，跳过" % name)
             continue
-        pairs = [(str(h), str(ip)) for h, ip in pairs if isinstance(h, str) and isinstance(ip, str)]
+        local = load_local_pins()
+        if local:
+            expanded = []
+            for d, ip in pairs:
+                v = local.get(d)
+                if isinstance(v, str):
+                    expanded.append((d, v))
+                elif isinstance(v, (list, tuple)) and v:
+                    for x in v:
+                        if isinstance(x, str):
+                            expanded.append((d, x))
+                else:
+                    expanded.append((d, ip))
+            pairs = expanded
+        pairs = [(str(h), str(ip)) for h, ip in pairs if isinstance(h, (str,)) and isinstance(ip, str)]
         if not pairs:
             print("!! %s 清洗后为空，跳过" % name)
             continue
