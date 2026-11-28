@@ -80,6 +80,7 @@
   },
   "google-fonts": {
     "type": "pins",
+    "enabled": false,
     "note": "实测可通的 Google 国内边缘节点；IP 失效时改这里",
     "pins": {
       "fonts.googleapis.com": "58.254.149.161",
@@ -90,6 +91,7 @@
   },
   "google-fcm": {
     "type": "pins",
+    "enabled": false,
     "note": "FCM 走 5228 端口；fcm.googleapis.com 与 firebaseinstallations 实测不通，不写死",
     "pins": {
       "mtalk.google.com": "74.125.142.188",

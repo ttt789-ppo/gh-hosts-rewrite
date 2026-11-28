@@ -153,7 +153,13 @@ def main():
     total, merged, hosts_lines = 0, [], []
     seen = set()
     for name, src in cfg.items():
-        if name.startswith("_") or not src.get("enabled", True):
+        if name.startswith("_"):
+            continue
+        if not src.get("enabled", True):
+            old = RULES / ("%s.txt" % name)
+            if old.exists():
+                old.unlink()
+                print("%-12s 已停用，删除旧规则" % name)
             continue
         try:
             if src["type"] == "hosts":
