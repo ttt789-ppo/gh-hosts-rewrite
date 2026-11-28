@@ -48,6 +48,36 @@
       "dash.cloudflare.com"
     ]
   },
+  "docker": {
+    "type": "dns",
+    "max_ip": 2,
+    "domains": [
+      "registry-1.docker.io",
+      "auth.docker.io",
+      "index.docker.io"
+    ]
+  },
+  "epic": {
+    "type": "dns",
+    "enabled": false,
+    "max_ip": 2,
+    "domains": [
+      "launcher.epicgames.com",
+      "api.epicgames.com",
+      "www.epicgames.com"
+    ]
+  },
+  "telegram": {
+    "type": "dns",
+    "enabled": false,
+    "note": "客户端本身走 IP 段直连，域名 rewrite 收益很小",
+    "max_ip": 2,
+    "domains": [
+      "api.telegram.org",
+      "telegram.org",
+      "t.me"
+    ]
+  },
   "bilibili": {
     "type": "dns",
     "enabled": false,

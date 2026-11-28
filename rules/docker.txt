@@ -1,0 +1,9 @@
+# source: docker
+# AdGuard Home >= v0.107
+
+||registry-1.docker.io^$dnsrewrite=32.199.5.18
+||registry-1.docker.io^$dnsrewrite=100.26.133.58
+||auth.docker.io^$dnsrewrite=104.18.43.178
+||auth.docker.io^$dnsrewrite=172.64.144.78
+||index.docker.io^$dnsrewrite=54.235.137.156
+||index.docker.io^$dnsrewrite=54.144.31.81
