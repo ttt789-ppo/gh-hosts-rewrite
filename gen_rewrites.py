@@ -140,7 +140,8 @@ def from_dns(src):
 def main():
     RULES.mkdir(exist_ok=True)
     cfg = json.loads((ROOT / "sources.json").read_text())
-    total, merged = 0, []
+    total, merged, hosts_lines = 0, [], []
+    seen = set()
     for name, src in cfg.items():
         if name.startswith("_") or not src.get("enabled", True):
             continue
@@ -156,17 +157,30 @@ def main():
         (RULES / ("%s.txt" % name)).write_text(
             "# source: %s\n# AdGuard Home >= v0.107\n\n%s\n"
             % (name, "\n".join(body)))
-        merged += body
+        merged.append("# ------ %s (%d) ------" % (name, len(body)))
+        for line, pair in zip(body, pairs):
+            key = pair
+            if key in seen:
+                continue
+            seen.add(key)
+            merged.append(line)
+            hosts_lines.append("%s %s" % (pair[1], pair[0]))
         total += len(pairs)
         print("%-12s %3d 条" % (name, len(pairs)))
 
     (ROOT / "all-rewrite.txt").write_text(
-        "# 全部源合并\n" + "\n".join(merged) + "\n")
+        "# 全部启用源合并 | AdGuard Home >= v0.107\n"
+        "# 同名域多 IP 是正常的多 A 记录\n"
+        + "\n".join(merged) + "\n")
+    (ROOT / "all-hosts.txt").write_text(
+        "# 全部启用源合并 | /etc/hosts 格式\n"
+        + "\n".join(hosts_lines) + "\n")
+
     rw = [{"domain": l.split("^")[0][2:], "answer": l.split("=")[-1]}
           for l in merged]
     (ROOT / "rewrites.json").write_text(
         json.dumps(rw, indent=1, ensure_ascii=False) + "\n")
-    print("合计 %d 条" % total)
+    print("合计 %d 条（去重后 %d 条）" % (total, len(merged)))
 
 
 if __name__ == "__main__":
