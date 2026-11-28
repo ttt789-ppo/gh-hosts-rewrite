@@ -8,7 +8,9 @@
     "type": "hosts",
     "url": "https://raw.hellogithub.com/hosts",
     "keep": ["github.com", "githubusercontent.com", "githubassets.com", "ghcr.io", "github.dev", "githubapp.com"],
-    "drop": ["avatars", "camo", "objects", "collector", "media", "user-images"]
+    "drop": ["avatars", "camo", "objects", "collector", "media", "user-images"],
+    "exclude": ["github.com", "api.github.com", "codeload.github.com", "gist.github.com"],
+    "_exclude_note": "这几个走 ADH 上游的官方解析：Azure 入口时通时断，写死会白屏；官方多 IP 有兜底"
   },
   "github-cdn": {
     "type": "pins",

@@ -4,14 +4,6 @@
   "answer": "140.82.113.26"
  },
  {
-  "domain": "api.github.com",
-  "answer": "20.205.243.168"
- },
- {
-  "domain": "api.github.com",
-  "answer": "20.247.166.64"
- },
- {
   "domain": "central.github.com",
   "answer": "140.82.113.21"
  },
@@ -20,36 +12,12 @@
   "answer": "185.199.109.133"
  },
  {
-  "domain": "codeload.github.com",
-  "answer": "20.247.166.65"
- },
- {
-  "domain": "codeload.github.com",
-  "answer": "140.82.113.10"
- },
- {
   "domain": "desktop.githubusercontent.com",
   "answer": "185.199.109.133"
  },
  {
   "domain": "favicons.githubusercontent.com",
   "answer": "185.199.109.133"
- },
- {
-  "domain": "gist.github.com",
-  "answer": "57.155.223.240"
- },
- {
-  "domain": "gist.github.com",
-  "answer": "20.247.166.64"
- },
- {
-  "domain": "github.com",
-  "answer": "20.247.166.64"
- },
- {
-  "domain": "github.com",
-  "answer": "20.205.243.166"
  },
  {
   "domain": "github.githubassets.com",

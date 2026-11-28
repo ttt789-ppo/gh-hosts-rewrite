@@ -146,6 +146,7 @@ def get(url, timeout=40):
 def from_hosts(src):
     text = get(src["url"])
     keep = tuple(src.get("keep", ()))
+    exclude = set(src.get("exclude", ()))
     drop = tuple(src.get("drop", ()))
     out, seen = [], set()
     for line in text.splitlines():
@@ -159,6 +160,8 @@ def from_hosts(src):
         if any(x in host for x in drop):
             continue
         if keep and not any(host == k or host.endswith("." + k) for k in keep):
+            continue
+        if host in exclude:
             continue
         if host in seen:
             continue

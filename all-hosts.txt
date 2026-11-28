@@ -1,17 +1,9 @@
 # 全部启用源合并 | /etc/hosts 格式
 140.82.113.26 alive.github.com
-20.205.243.168 api.github.com
-20.247.166.64 api.github.com
 140.82.113.21 central.github.com
 185.199.109.133 cloud.githubusercontent.com
-20.247.166.65 codeload.github.com
-140.82.113.10 codeload.github.com
 185.199.109.133 desktop.githubusercontent.com
 185.199.109.133 favicons.githubusercontent.com
-57.155.223.240 gist.github.com
-20.247.166.64 gist.github.com
-20.247.166.64 github.com
-20.205.243.166 github.com
 185.199.108.215 github.githubassets.com
 140.82.113.25 live.github.com
 13.107.42.16 pipelines.actions.githubusercontent.com
