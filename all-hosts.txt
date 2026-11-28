@@ -29,13 +29,14 @@
 23.49.139.199 help.steampowered.com
 23.44.175.81 cdn.akamai.steamstatic.com
 23.44.175.70 cdn.akamai.steamstatic.com
-20.190.151.67 login.live.com
 20.190.151.68 login.live.com
+20.190.151.67 login.live.com
 20.190.151.67 account.live.com
 20.190.151.9 account.live.com
-13.107.137.11 onedrive.live.com
 13.107.139.11 onedrive.live.com
+13.107.137.11 onedrive.live.com
 150.171.22.11 skyapi.onedrive.live.com
+13.107.139.11 skyapi.onedrive.live.com
 23.37.18.97 storeedgefd.dsx.mp.microsoft.com
 104.16.123.96 www.cloudflare.com
 104.16.124.96 www.cloudflare.com

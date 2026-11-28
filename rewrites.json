@@ -121,11 +121,11 @@
  },
  {
   "domain": "login.live.com",
-  "answer": "20.190.151.67"
+  "answer": "20.190.151.68"
  },
  {
   "domain": "login.live.com",
-  "answer": "20.190.151.68"
+  "answer": "20.190.151.67"
  },
  {
   "domain": "account.live.com",
@@ -137,15 +137,19 @@
  },
  {
   "domain": "onedrive.live.com",
-  "answer": "13.107.137.11"
+  "answer": "13.107.139.11"
  },
  {
   "domain": "onedrive.live.com",
-  "answer": "13.107.139.11"
+  "answer": "13.107.137.11"
  },
  {
   "domain": "skyapi.onedrive.live.com",
   "answer": "150.171.22.11"
+ },
+ {
+  "domain": "skyapi.onedrive.live.com",
+  "answer": "13.107.139.11"
  },
  {
   "domain": "storeedgefd.dsx.mp.microsoft.com",

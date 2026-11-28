@@ -33,14 +33,15 @@
 ||help.steampowered.com^$dnsrewrite=23.49.139.199
 ||cdn.akamai.steamstatic.com^$dnsrewrite=23.44.175.81
 ||cdn.akamai.steamstatic.com^$dnsrewrite=23.44.175.70
-# ------ microsoft (8) ------
-||login.live.com^$dnsrewrite=20.190.151.67
+# ------ microsoft (9) ------
 ||login.live.com^$dnsrewrite=20.190.151.68
+||login.live.com^$dnsrewrite=20.190.151.67
 ||account.live.com^$dnsrewrite=20.190.151.67
 ||account.live.com^$dnsrewrite=20.190.151.9
-||onedrive.live.com^$dnsrewrite=13.107.137.11
 ||onedrive.live.com^$dnsrewrite=13.107.139.11
+||onedrive.live.com^$dnsrewrite=13.107.137.11
 ||skyapi.onedrive.live.com^$dnsrewrite=150.171.22.11
+||skyapi.onedrive.live.com^$dnsrewrite=13.107.139.11
 ||storeedgefd.dsx.mp.microsoft.com^$dnsrewrite=23.37.18.97
 # ------ cloudflare (6) ------
 ||www.cloudflare.com^$dnsrewrite=104.16.123.96

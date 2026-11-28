@@ -3,6 +3,32 @@
 多源 **AdGuard Home DNS rewrite** 规则，每 6 小时由 GitHub Actions 自动刷新。
 所有规则都是 `||域名^$dnsrewrite=IP`，丢进 ADH 的过滤器即可。
 
+## 国内加速链接
+
+raw.githubusercontent.com 在国内经常拉不动。实测（本机直连，2025-11）可用的替代：
+
+| 链接 | 耗时 | 缓存 |
+| --- | --- | --- |
+| `https://gh-proxy.com/<raw 完整地址>` | ~0.7s | 实时 |
+| `https://cdn.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt` | ~1.4s | **约 12 小时** |
+| `https://gcore.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt` | ~1.3s | 约 12 小时 |
+| `https://fastly.jsdelivr.net/gh/...` | ~3.4s | 约 12 小时 |
+
+不可用：`ghproxy.net`（HTTP 错误）、`ghfast.top`（超时）、`ghproxy.cc`（连接失败）。
+
+推荐 gh-proxy 版，实时反代、不缓存：
+
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-rewrite.txt
+```
+
+用 jsDelivr 的话注意缓存：Actions 更新后旧内容还会挂一阵，
+需要立刻生效就手动刷：
+
+```
+https://purge.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt
+```
+
 ## 只想加一个文件
 
 ```
