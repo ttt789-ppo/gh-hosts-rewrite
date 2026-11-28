@@ -6,12 +6,12 @@
 ||cloud.githubusercontent.com^$dnsrewrite=185.199.109.133
 ||desktop.githubusercontent.com^$dnsrewrite=185.199.109.133
 ||favicons.githubusercontent.com^$dnsrewrite=185.199.109.133
-||github.githubassets.com^$dnsrewrite=185.199.108.215
+||github.githubassets.com^$dnsrewrite=185.199.111.215
 ||live.github.com^$dnsrewrite=140.82.113.25
 ||pipelines.actions.githubusercontent.com^$dnsrewrite=13.107.42.16
 ||raw.githubusercontent.com^$dnsrewrite=185.199.110.133
 ||raw.githubusercontent.com^$dnsrewrite=185.199.111.133
-||education.github.com^$dnsrewrite=140.82.114.21
+||education.github.com^$dnsrewrite=140.82.112.21
 # ------ github-cdn (20) ------
 ||objects.githubusercontent.com^$dnsrewrite=185.199.110.133
 ||objects.githubusercontent.com^$dnsrewrite=185.199.111.133
