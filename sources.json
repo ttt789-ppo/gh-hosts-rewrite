@@ -1,5 +1,9 @@
 {
   "_note": "每个 key 生成 rules/<key>.txt，ADH 里逐个加 URL 即可单独开关",
+  "_ecs": {
+    "note": "用阿里 DoH + EDNS Client Subnet 模拟广东出口，覆盖 hosts 源里的核心域名",
+    "domains": []
+  },
   "github": {
     "type": "hosts",
     "url": "https://raw.hellogithub.com/hosts",

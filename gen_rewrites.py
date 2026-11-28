@@ -79,6 +79,48 @@ def doh_query(name, timeout=10):
     return []
 
 
+ECS_BASE = "https://dns.alidns.com/resolve"
+ECS_NETS = ("113.108.0.0/16", "120.86.0.0/16", "120.196.0.0/16")
+
+
+def doh_ecs(name, ecs, timeout=8):
+    """带 EDNS Client Subnet 的 DoH 查询，模拟指定地区出口"""
+    try:
+        req = urllib.request.Request(
+            "%s?name=%s&type=A&edns_client_subnet=%s" % (ECS_BASE, name, ecs),
+            headers=UA)
+        with urllib.request.urlopen(req, timeout=timeout) as f:
+            d = json.loads(f.read().decode("utf-8", "replace"))
+        return [a["data"] for a in d.get("Answer", []) if a.get("type") == 1]
+    except Exception:
+        return []
+
+
+def tcp_ok(ip, port=443, timeout=2.0):
+    s = socket.socket()
+    s.settimeout(timeout)
+    try:
+        s.connect((ip, port))
+        return True
+    except Exception:
+        return False
+    finally:
+        s.close()
+
+
+def ecs_pick(name):
+    """按广东电信/联通/移动的 ECS 解析，返回第一个 443 可达的 IP"""
+    cand = []
+    for net in ECS_NETS:
+        for ip in doh_ecs(name, net):
+            if ip not in cand:
+                cand.append(ip)
+    for ip in cand:
+        if tcp_ok(ip):
+            return ip
+    return cand[0] if cand else None
+
+
 def resolve(name, max_ip):
     if RESOLVER.startswith("udp:"):
         srv = RESOLVER.split(":", 1)[1]
@@ -164,6 +206,16 @@ def main():
         try:
             if src["type"] == "hosts":
                 pairs = from_hosts(src)
+                ecs_domains = cfg.get("_ecs", {}).get("domains", [])
+                if ecs_domains:
+                    fixed = {}
+                    for d in ecs_domains:
+                        ip = ecs_pick(d)
+                        if ip:
+                            fixed[d] = ip
+                            print("  ECS %-24s -> %s" % (d, ip))
+                    if fixed:
+                        pairs = [(d, fixed.get(d, ip)) for d, ip in pairs]
             elif src["type"] == "pins":
                 pairs = from_pins(src)
             else:
