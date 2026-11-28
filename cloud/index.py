@@ -86,7 +86,8 @@ def handler(event, context):
         scores.sort(key=lambda x: (x[0] is None, x[0] or 9e9))
         ok = [x for x in scores if x[0] is not None]
         if ok:
-            result[domain] = ok[0][1]
+            # 存前 3 名：不同地区最优 IP 可能不同，多写几条 A 让客户端自己选
+            result[domain] = [ip for _ms, ip in ok[:3]]
             detail[domain] = [{"ip": ip, "ms": round(ms)} for ms, ip in ok[:4]]
 
     if not result:
