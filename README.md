@@ -48,7 +48,7 @@ https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewri
 
 | 文件 | 用途 | 预览 |
 | --- | --- | --- |
-| `all-rewrite.txt` | **ADH 拉这个**，19 条规则 | [查看](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-rewrite.txt) |
+| `all-rewrite.txt` | **ADH 拉这个** | [查看](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-rewrite.txt) |
 | `all-hosts.txt` | 同样内容，`/etc/hosts` 格式 | [查看](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-hosts.txt) |
 | `rewrites.json` | ADH API `/control/rewrite/add` 批量导入 | [查看](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/rewrites.json) |
 | `rules/github.txt` | hellogithub 转出的长尾子域 | [查看](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/rules/github.txt) |

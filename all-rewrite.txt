@@ -11,7 +11,7 @@
 ||pipelines.actions.githubusercontent.com^$dnsrewrite=13.107.42.16
 ||raw.githubusercontent.com^$dnsrewrite=185.199.110.133
 ||education.github.com^$dnsrewrite=140.82.114.22
-# ------ github-cdn (10) ------
+# ------ github-cdn (23) ------
 ||raw.githubusercontent.com^$dnsrewrite=185.199.111.133
 ||raw.githubusercontent.com^$dnsrewrite=185.199.108.133
 ||objects.githubusercontent.com^$dnsrewrite=185.199.110.133
@@ -22,3 +22,16 @@
 ||camo.githubusercontent.com^$dnsrewrite=185.199.111.133
 ||avatars.githubusercontent.com^$dnsrewrite=185.199.108.133
 ||avatars.githubusercontent.com^$dnsrewrite=185.199.109.133
+||avatars0.githubusercontent.com^$dnsrewrite=185.199.110.133
+||avatars0.githubusercontent.com^$dnsrewrite=185.199.111.133
+||avatars1.githubusercontent.com^$dnsrewrite=185.199.110.133
+||avatars1.githubusercontent.com^$dnsrewrite=185.199.111.133
+||avatars2.githubusercontent.com^$dnsrewrite=185.199.110.133
+||avatars2.githubusercontent.com^$dnsrewrite=185.199.111.133
+||avatars3.githubusercontent.com^$dnsrewrite=185.199.110.133
+||avatars3.githubusercontent.com^$dnsrewrite=185.199.111.133
+||avatars4.githubusercontent.com^$dnsrewrite=185.199.110.133
+||avatars4.githubusercontent.com^$dnsrewrite=185.199.111.133
+||avatars5.githubusercontent.com^$dnsrewrite=185.199.110.133
+||avatars5.githubusercontent.com^$dnsrewrite=185.199.111.133
+||broker.actions.githubusercontent.com^$dnsrewrite=20.85.130.105

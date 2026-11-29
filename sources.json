@@ -7,21 +7,79 @@
   "github": {
     "type": "hosts",
     "url": "https://raw.hellogithub.com/hosts",
-    "keep": ["github.com", "githubusercontent.com", "githubassets.com", "ghcr.io", "github.dev", "githubapp.com"],
-    "drop": ["avatars", "camo", "objects", "collector", "media", "user-images"],
-    "exclude": ["github.com", "api.github.com", "codeload.github.com", "gist.github.com"],
+    "keep": [
+      "github.com",
+      "githubusercontent.com",
+      "githubassets.com",
+      "ghcr.io",
+      "github.dev",
+      "githubapp.com"
+    ],
+    "drop": [
+      "avatars",
+      "camo",
+      "objects",
+      "collector",
+      "media",
+      "user-images"
+    ],
+    "exclude": [
+      "github.com",
+      "api.github.com",
+      "codeload.github.com",
+      "gist.github.com"
+    ],
     "_exclude_note": "这几个走 ADH 上游的官方解析：Azure 入口时通时断，写死会白屏；官方多 IP 有兜底"
   },
-
   "github-cdn": {
     "type": "pins",
     "note": "Fastly 的 185.199.108-111.133 属于 GitHub 官方 meta 段 185.199.108.0/22，长期不变；用 pins 避免 Actions 解析失败导致整段缺失",
     "pins": {
-      "raw.githubusercontent.com": ["185.199.111.133", "185.199.108.133"],
-      "objects.githubusercontent.com": ["185.199.110.133", "185.199.111.133"],
-      "media.githubusercontent.com": ["185.199.108.133", "185.199.109.133"],
-      "camo.githubusercontent.com": ["185.199.110.133", "185.199.111.133"],
-      "avatars.githubusercontent.com": ["185.199.108.133", "185.199.109.133"]
+      "raw.githubusercontent.com": [
+        "185.199.111.133",
+        "185.199.108.133"
+      ],
+      "objects.githubusercontent.com": [
+        "185.199.110.133",
+        "185.199.111.133"
+      ],
+      "media.githubusercontent.com": [
+        "185.199.108.133",
+        "185.199.109.133"
+      ],
+      "camo.githubusercontent.com": [
+        "185.199.110.133",
+        "185.199.111.133"
+      ],
+      "avatars.githubusercontent.com": [
+        "185.199.108.133",
+        "185.199.109.133"
+      ],
+      "avatars0.githubusercontent.com": [
+        "185.199.110.133",
+        "185.199.111.133"
+      ],
+      "avatars1.githubusercontent.com": [
+        "185.199.110.133",
+        "185.199.111.133"
+      ],
+      "avatars2.githubusercontent.com": [
+        "185.199.110.133",
+        "185.199.111.133"
+      ],
+      "avatars3.githubusercontent.com": [
+        "185.199.110.133",
+        "185.199.111.133"
+      ],
+      "avatars4.githubusercontent.com": [
+        "185.199.110.133",
+        "185.199.111.133"
+      ],
+      "avatars5.githubusercontent.com": [
+        "185.199.110.133",
+        "185.199.111.133"
+      ],
+      "broker.actions.githubusercontent.com": "20.85.130.105"
     }
   }
 }
