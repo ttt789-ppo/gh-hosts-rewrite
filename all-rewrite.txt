@@ -1,17 +1,17 @@
 # 全部启用源合并 | AdGuard Home >= v0.107
 # 同名域多 IP 是正常的多 A 记录
 # ------ github (11) ------
-||alive.github.com^$dnsrewrite=140.82.113.26
+||alive.github.com^$dnsrewrite=140.82.112.26
 ||central.github.com^$dnsrewrite=140.82.113.21
-||cloud.githubusercontent.com^$dnsrewrite=185.199.109.133
-||desktop.githubusercontent.com^$dnsrewrite=185.199.109.133
-||favicons.githubusercontent.com^$dnsrewrite=185.199.109.133
+||cloud.githubusercontent.com^$dnsrewrite=185.199.111.133
+||desktop.githubusercontent.com^$dnsrewrite=185.199.111.133
+||favicons.githubusercontent.com^$dnsrewrite=185.199.111.133
 ||github.githubassets.com^$dnsrewrite=185.199.111.215
-||live.github.com^$dnsrewrite=140.82.113.25
+||live.github.com^$dnsrewrite=140.82.114.25
 ||pipelines.actions.githubusercontent.com^$dnsrewrite=13.107.42.16
 ||raw.githubusercontent.com^$dnsrewrite=185.199.110.133
 ||raw.githubusercontent.com^$dnsrewrite=185.199.111.133
-||education.github.com^$dnsrewrite=140.82.112.21
+||education.github.com^$dnsrewrite=140.82.114.21
 # ------ github-cdn (20) ------
 ||objects.githubusercontent.com^$dnsrewrite=185.199.110.133
 ||objects.githubusercontent.com^$dnsrewrite=185.199.111.133

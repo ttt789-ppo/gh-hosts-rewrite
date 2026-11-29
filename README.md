@@ -1,14 +1,22 @@
 # gh-hosts-rewrite
 
-**只做一件事**：把 [raw.hellogithub.com/hosts](https://raw.hellogithub.com/hosts)
-的 GitHub IP 转成 **AdGuard Home 的 DNS rewrite 规则**，每 6 小时由 GitHub Actions 刷新。
+GitHub 访问加速用的 **AdGuard Home DNS rewrite 规则**，由 GitHub Actions 每 6 小时自动刷新。
 
-## 为什么是 rewrite 不是黑名单
+## 规则只管静态资源，不管主站
 
-黑名单的语义是**拦截**。把 hosts 文件塞进黑名单只会让 `github.com` 变成 NXDOMAIN
-—— 域名直接解析失败，比不加速还糟。
+这是本项目最重要的设计决定，先说清楚：
 
-正确做法是 DNS 重写：把域名解析到指定 IP。
+| 域名 | 是否写规则 | 原因 |
+| --- | --- | --- |
+| `github.com` / `api.github.com` / `codeload` / `gist` | **不写** | 走 ADH 上游的官方解析，多个 IP 兜底 |
+| `raw` / `objects` / `media` / `camo` / `avatars` | 写 | Fastly 那 4 个 IP 长期稳定，实测快 60ms+ |
+| `alive` / `central` / `live` / `education` 等长尾 | 写 | hellogithub 维护的值，影响面小 |
+
+**为什么不给主站写死 IP**：hellogithub 给的是 Azure 入口（`20.247.166.64`、`20.205.243.166`），
+这类 IP 时通时断——实测同一时段内 8 次连接全部超时，而同一 /24 段的另一个地址却 8/8 正常。
+写死之后一旦某个 IP 挂了，整个 `github.com` 就白屏，因为它没有第二个 IP 可用。
+
+官方解析会给 4 个 `140.82.x`，慢 200ms 但挂了还有别的，网页不会白。
 
 ## 接入 ADH
 
@@ -18,31 +26,25 @@
 https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-rewrite.txt
 ```
 
-更新间隔填 6 小时。需要 **ADH v0.107+** 才支持 `$dnsrewrite` 修饰符。
-
-验证：
-
-```bash
-nslookup github.com 127.0.0.1
-```
+更新间隔填 6 小时。需要 **ADH v0.107+** 才支持 `$dnsrewrite`。
 
 ## 国内加速链接
 
-raw.githubusercontent.com 国内经常拉不动，实测可用的替代：
+raw.githubusercontent.com 国内经常拉不动，实测可用：
 
-| 链接 | 耗时 |
-| --- | --- |
-| `https://gh-proxy.com/<raw 完整地址>` | ~0.6s |
-| `https://gcore.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt` | ~0.9s |
-| `https://cdn.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt` | ~0.9s |
+| 链接 | 耗时 | 缓存 |
+| --- | --- | --- |
+| `https://gh-proxy.com/<raw 完整地址>` | ~0.6s | 实时 |
+| `https://gcore.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt` | ~0.9s | 约 12h |
+| `https://cdn.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt` | ~0.9s | 约 12h |
 
-推荐 gh-proxy 版（实时反代、无缓存）：
+推荐 gh-proxy：
 
 ```
 https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-rewrite.txt
 ```
 
-jsDelivr 有约 12 小时缓存，要立刻生效就手动刷：
+jsDelivr 要立刻生效就刷缓存：
 
 ```
 https://purge.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt
@@ -52,72 +54,76 @@ https://purge.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt
 
 | 文件 | 用途 |
 | --- | --- |
-| `all-rewrite.txt` | 全部规则合并，ADH 拉这个 |
+| `all-rewrite.txt` | 全部规则合并，ADH 拉这个（20 条） |
 | `all-hosts.txt` | 同样内容，`/etc/hosts` 格式 |
 | `rewrites.json` | ADH API `/control/rewrite/add` 批量导入 |
-| `rules/github.txt` | hellogithub hosts 转出的 GitHub 全套 |
-| `rules/github-cdn.txt` | raw / objects / avatars 等 Fastly CDN |
+| `rules/github.txt` | hellogithub 转出的长尾子域 |
+| `rules/github-cdn.txt` | Fastly 那 5 个 CDN 域名 |
 
-## 两个源的分工
+## 出了白屏怎么查
 
-- **github**（hosts 源）：拉 hellogithub 维护的国内优化 IP，覆盖 `github.com`、
-  `api.github.com`、`codeload.github.com`、`gist.github.com` 等
-- **github-cdn**（dns 源）：Fastly 的 `185.199.108-111.133` 这一组，
-  hellogithub 的 hosts 里被过滤掉了，单独补上，覆盖 raw / objects / avatars
+```bash
+# 1. 看解析出什么
+nslookup github.com 127.0.0.1
+
+# 2. 测那个 IP 通不通（不通就是它挂了）
+python3 -c "import socket;s=socket.socket();s.settimeout(5);s.connect(('1.2.3.4',443));print('通')"
+
+# 3. 清 ADH 缓存：设置 → DNS 设置 → 清除缓存
+```
+
+如果 `github.com` 解析出来是 `20.247.166.64` 之类，那说明 ADH 还在用旧规则或者上游给了坏 IP，
+清缓存通常能解决。
 
 ## 已知坑
 
-- `objects.githubusercontent.com` 是 Release 下载的 Fastly 节点，写死后偶发超时，
-  介意就把 `github-cdn` 关掉
-- 规则生效后客户端可能还走旧的 DNS 缓存，清一次 ADH 缓存：设置 → DNS 设置 → 清除缓存
-- 手机开着**私有 DNS / DoT** 会绕过 ADH，规则不生效
-- 手机走**代理**时，rewrite 会让域名钉死直连、不进代理，可能反而破坏分流
+- 规则更新后客户端可能还走旧缓存，必须清 ADH 的 DNS 缓存
+- 手机开着**私有 DNS / DoT** 会绕过 ADH，规则完全不生效
+- 手机走**代理或 VPN** 时，rewrite 会让域名钉死直连、不进代理，反而破坏分流
+- `objects.githubusercontent.com` 是 Release 下载用的 Fastly 节点，写死后偶发超时
 
+## 本地测速（可选）
 
-## 本地测速（广东出口）
-
-`probe.py` 会按**运行机器自己的网络出口**测速，选出该线路最快的 GitHub 入口 IP。
-
-**必须在手机上跑**。GitHub Actions 的 runner 在美国，测出来的排名对国内没有参考意义。
+`probe.py` 按运行机器自己的网络出口测速，选出该线路最快的 IP。
 
 ```bash
-python3 probe.py           # 打印报告，并写 probe-report.md
+python3 probe.py           # 打印报告，写 probe-report.md
 python3 probe.py --json    # 只输出建议的 pins 片段
 ```
 
-候选来自：本地 DNS（127.0.0.1，即 ADH）→ 取不到再用 DoH（阿里 / DNSPod / Google）
-→ 叠加内置已知入口 IP → 再叠 hellogithub 的对照值。
-测速方式是 TCP 443 连 3 次取中位数，不用 ICMP（GitHub 多数 IP 禁 ping）。
+**必须在手机上跑**。GitHub Actions 的 runner 在美国，测出来的排名对国内没参考意义。
 
-2025-11 在广东电信直连实测（3 次中位）：
+2025-11 广东电信直连实测（3 次中位）：
 
-| 域名 | 最快 IP | 延迟 | hellogithub 给的 | 延迟 |
+| 域名 | 最快 | 延迟 | hellogithub 给的 | 延迟 |
 | --- | --- | --- | --- | --- |
 | github.com | 20.205.243.166 | 105 ms | 20.247.166.64 | 111 ms |
 | api.github.com | 20.247.166.64 | 102 ms | 20.205.243.168 | 103 ms |
-| codeload.github.com | 20.247.166.64 | 98 ms | 20.247.166.65 | 103 ms |
-| gist.github.com | 57.155.223.240 | 67 ms | 57.155.223.240 | 67 ms |
 | raw.githubusercontent.com | **185.199.111.133** | **195 ms** | 185.199.109.133 | 257 ms |
 
-结论：hellogithub 的值基本已经在最优区间（差 6 ms 以内），只有 Fastly 那组
-（raw / objects / avatars）它没测，`185.199.111.133` 比它给的 `109.133` 快 62 ms，
-所以 `github-cdn` 用 pins 手工指定，不跟它走。
+结论：主站两者差不多（差 6ms），不值得为它承担写死的风险；Fastly 那组差 62ms，值得固化。
 
-## 加源（可选）
+## 加源
 
 `sources.json` 支持三种类型：
 
 ```json
 "mylist": { "type": "hosts", "url": "https://...", "keep": ["example.com"] },
-"mysite": { "type": "dns", "max_ip": 2, "domains": ["example.com"] },
-"mypin":  { "type": "pins", "pins": { "example.com": "1.2.3.4" } }
+"mysite": { "type": "dns",   "max_ip": 2, "domains": ["example.com"] },
+"mypin":  { "type": "pins",  "pins": { "example.com": "1.2.3.4" } }
 ```
 
-`"enabled": false` 停用某个源。
+`"enabled": false` 停用某个源，`"exclude"` 排除某些域名。
 
-CDN 类域名（Steam、微软、B 站）的 A 记录本身随时间轮换，写死意义不大，不建议加。
+CDN 类域名（Steam、微软、B 站）的 A 记录随时间轮换，写死没有意义，不建议加。
 
-## 本地跑
+## 历史遗留
+
+- `cloud/index.py`：早期用它部署阿里云函数做深圳出口测速，因公网流量计费且收益有限，已弃用。
+  里面的 IP 值已经固化进 `sources.json` 的 `github-cdn` 源。
+- `probe.py` 仍在，需要手动测速时用。
+
+## 本地跑生成脚本
 
 ```bash
 RESOLVER=udp:127.0.0.1 python3 gen_rewrites.py   # 走本机 ADH 解析
