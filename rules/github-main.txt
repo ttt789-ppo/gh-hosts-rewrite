@@ -1,7 +1,5 @@
 # source: github-main
 # AdGuard Home >= v0.107
 
-|github.com^$dnsrewrite=20.205.243.166
-|github.com^$dnsrewrite=140.82.112.3
-|api.github.com^$dnsrewrite=20.205.243.168
-|api.github.com^$dnsrewrite=140.82.112.6
+/^github\.com$/$dnsrewrite=140.82.112.3
+/^api\.github\.com$/$dnsrewrite=140.82.112.6

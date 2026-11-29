@@ -251,8 +251,12 @@ def main():
         if not pairs:
             print("!! %s 清洗后为空，跳过" % name)
             continue
-        pre = "|" if src.get("exact") else "||"
-        body = ["%s%s^$dnsrewrite=%s" % (pre, h, ip) for h, ip in pairs]
+        if src.get("regex"):
+            body = ["/^%s$/$dnsrewrite=%s" % (h.replace(".", "\\."), ip)
+                    for h, ip in pairs]
+        else:
+            pre = "|" if src.get("exact") else "||"
+            body = ["%s%s^$dnsrewrite=%s" % (pre, h, ip) for h, ip in pairs]
         (RULES / ("%s.txt" % name)).write_text(
             "# source: %s\n# AdGuard Home >= v0.107\n\n%s\n"
             % (name, "\n".join(body)))

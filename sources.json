@@ -84,15 +84,13 @@
   },
   "github-main": {
     "type": "pins",
-    "exact": true,
-    "note": "单竖线 |domain^ 只匹配域名本身，不污染子域；若 ADH 不认此语法，本条会失效但不会更差",
+    "regex": true,
+    "note": "用正则精确匹配域名本身，ADH 的 ||domain^ 会连子域一起匹配，正则不会",
     "pins": {
       "github.com": [
-        "20.205.243.166",
         "140.82.112.3"
       ],
       "api.github.com": [
-        "20.205.243.168",
         "140.82.112.6"
       ]
     }
