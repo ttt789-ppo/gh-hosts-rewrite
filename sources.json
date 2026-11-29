@@ -81,5 +81,20 @@
       ],
       "broker.actions.githubusercontent.com": "20.85.130.105"
     }
+  },
+  "github-main": {
+    "type": "pins",
+    "exact": true,
+    "note": "单竖线 |domain^ 只匹配域名本身，不污染子域；若 ADH 不认此语法，本条会失效但不会更差",
+    "pins": {
+      "github.com": [
+        "20.205.243.166",
+        "140.82.112.3"
+      ],
+      "api.github.com": [
+        "20.205.243.168",
+        "140.82.112.6"
+      ]
+    }
   }
 }
