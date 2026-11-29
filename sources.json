@@ -23,13 +23,10 @@
       "media",
       "user-images"
     ],
-    "exclude": [
-      "github.com",
-      "api.github.com",
-      "codeload.github.com",
-      "gist.github.com"
-    ],
-    "_exclude_note": "这几个走 ADH 上游的官方解析：Azure 入口时通时断，写死会白屏；官方多 IP 有兜底"
+    "_exclude_note": "这几个走 ADH 上游的官方解析：Azure 入口时通时断，写死会白屏；官方多 IP 有兜底",
+    "regex_domains": [
+      "github.com"
+    ]
   },
   "github-cdn": {
     "type": "pins",
@@ -80,19 +77,6 @@
         "185.199.111.133"
       ],
       "broker.actions.githubusercontent.com": "20.85.130.105"
-    }
-  },
-  "github-main": {
-    "type": "pins",
-    "regex": true,
-    "note": "用正则精确匹配域名本身，ADH 的 ||domain^ 会连子域一起匹配，正则不会",
-    "pins": {
-      "github.com": [
-        "140.82.112.3"
-      ],
-      "api.github.com": [
-        "140.82.112.6"
-      ]
     }
   }
 }

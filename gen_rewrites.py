@@ -256,7 +256,13 @@ def main():
                     for h, ip in pairs]
         else:
             pre = "|" if src.get("exact") else "||"
-            body = ["%s%s^$dnsrewrite=%s" % (pre, h, ip) for h, ip in pairs]
+            rx = set(src.get("regex_domains", ()))
+            body = []
+            for h, ip in pairs:
+                if h in rx:
+                    body.append("/^%s$/$dnsrewrite=%s" % (h.replace(".", "\\."), ip))
+                else:
+                    body.append("%s%s^$dnsrewrite=%s" % (pre, h, ip))
         (RULES / ("%s.txt" % name)).write_text(
             "# source: %s\n# AdGuard Home >= v0.107\n\n%s\n"
             % (name, "\n".join(body)))
