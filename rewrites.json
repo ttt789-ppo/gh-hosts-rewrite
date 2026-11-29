@@ -40,30 +40,6 @@
   "answer": "140.82.114.22"
  },
  {
-  "domain": "github.com",
-  "answer": "20.205.243.166"
- },
- {
-  "domain": "github.com",
-  "answer": "20.247.166.64"
- },
- {
-  "domain": "github.com",
-  "answer": "140.82.112.3"
- },
- {
-  "domain": "api.github.com",
-  "answer": "20.205.243.168"
- },
- {
-  "domain": "api.github.com",
-  "answer": "20.247.166.64"
- },
- {
-  "domain": "api.github.com",
-  "answer": "140.82.112.6"
- },
- {
   "domain": "raw.githubusercontent.com",
   "answer": "185.199.111.133"
  },

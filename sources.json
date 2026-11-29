@@ -12,14 +12,7 @@
     "exclude": ["github.com", "api.github.com", "codeload.github.com", "gist.github.com"],
     "_exclude_note": "这几个走 ADH 上游的官方解析：Azure 入口时通时断，写死会白屏；官方多 IP 有兜底"
   },
-"github-main": {
-    "type": "pins",
-    "note": "主站写多个入口：快 + 备用 + 官方兜底。客户端会挨个试，单个挂了不至于白屏",
-    "pins": {
-      "github.com": ["20.205.243.166", "20.247.166.64", "140.82.112.3"],
-      "api.github.com": ["20.205.243.168", "20.247.166.64", "140.82.112.6"]
-    }
-  },
+
   "github-cdn": {
     "type": "pins",
     "note": "Fastly 的 185.199.108-111.133 属于 GitHub 官方 meta 段 185.199.108.0/22，长期不变；用 pins 避免 Actions 解析失败导致整段缺失",
