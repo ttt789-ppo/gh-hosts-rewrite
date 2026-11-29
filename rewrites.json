@@ -33,15 +33,15 @@
  },
  {
   "domain": "raw.githubusercontent.com",
-  "answer": "185.199.110.133"
- },
- {
-  "domain": "raw.githubusercontent.com",
   "answer": "185.199.111.133"
  },
  {
   "domain": "education.github.com",
   "answer": "140.82.114.21"
+ },
+ {
+  "domain": "raw.githubusercontent.com",
+  "answer": "185.199.108.133"
  },
  {
   "domain": "objects.githubusercontent.com",
@@ -53,7 +53,7 @@
  },
  {
   "domain": "media.githubusercontent.com",
-  "answer": "185.199.110.133"
+  "answer": "185.199.108.133"
  },
  {
   "domain": "media.githubusercontent.com",
@@ -69,7 +69,7 @@
  },
  {
   "domain": "avatars.githubusercontent.com",
-  "answer": "185.199.110.133"
+  "answer": "185.199.108.133"
  },
  {
   "domain": "avatars.githubusercontent.com",
