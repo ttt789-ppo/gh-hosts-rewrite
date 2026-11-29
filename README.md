@@ -20,45 +20,39 @@ GitHub 访问加速用的 **AdGuard Home DNS rewrite 规则**，由 GitHub Actio
 
 ## 接入 ADH
 
-过滤器 → 自定义过滤规则 → 添加 URL：
+ADH 后台 → **过滤器** → **DNS 黑名单 / 自定义过滤规则** → **添加** → 粘贴下面任一地址
+→ 更新间隔填 **6 小时**。
 
-```
-https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-rewrite.txt
-```
+| 来源 | 地址 | 耗时 | 缓存 |
+| --- | --- | --- | --- |
+| gh-proxy（推荐） | [all-rewrite.txt](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-rewrite.txt) | ~0.6s | 实时 |
+| jsDelivr gcore | [all-rewrite.txt](https://gcore.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt) | ~0.9s | 约 12h |
+| jsDelivr cdn | [all-rewrite.txt](https://cdn.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt) | ~0.9s | 约 12h |
+| GitHub 原始 | [all-rewrite.txt](https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-rewrite.txt) | 国内常超时 | 实时 |
 
-更新间隔填 6 小时。需要 **ADH v0.107+** 才支持 `$dnsrewrite`。
-
-## 国内加速链接
-
-raw.githubusercontent.com 国内经常拉不动，实测可用：
-
-| 链接 | 耗时 | 缓存 |
-| --- | --- | --- |
-| `https://gh-proxy.com/<raw 完整地址>` | ~0.6s | 实时 |
-| `https://gcore.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt` | ~0.9s | 约 12h |
-| `https://cdn.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt` | ~0.9s | 约 12h |
-
-推荐 gh-proxy：
+复制用（gh-proxy 版）：
 
 ```
 https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-rewrite.txt
 ```
 
-jsDelivr 要立刻生效就刷缓存：
+> `raw.githubusercontent.com` 国内经常拉不动，所以推荐 gh-proxy。
+> jsDelivr 两个节点有约 12 小时缓存，要立刻生效可以刷一次：
+> [purge.jsdelivr.net](https://purge.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt)
 
-```
-https://purge.jsdelivr.net/gh/ttt789-ppo/gh-hosts-rewrite@main/all-rewrite.txt
-```
+> 需要 **ADH v0.107+** 才支持 `$dnsrewrite` 修饰符。
 
 ## 产物
 
-| 文件 | 用途 |
-| --- | --- |
-| `all-rewrite.txt` | 全部规则合并，ADH 拉这个（20 条） |
-| `all-hosts.txt` | 同样内容，`/etc/hosts` 格式 |
-| `rewrites.json` | ADH API `/control/rewrite/add` 批量导入 |
-| `rules/github.txt` | hellogithub 转出的长尾子域 |
-| `rules/github-cdn.txt` | Fastly 那 5 个 CDN 域名 |
+浏览器直接打开就能看内容，不用装任何东西：
+
+| 文件 | 用途 | 预览 |
+| --- | --- | --- |
+| `all-rewrite.txt` | **ADH 拉这个**，19 条规则 | [查看](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-rewrite.txt) |
+| `all-hosts.txt` | 同样内容，`/etc/hosts` 格式 | [查看](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/all-hosts.txt) |
+| `rewrites.json` | ADH API `/control/rewrite/add` 批量导入 | [查看](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/rewrites.json) |
+| `rules/github.txt` | hellogithub 转出的长尾子域 | [查看](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/rules/github.txt) |
+| `rules/github-cdn.txt` | Fastly 那 5 个 CDN 域名 | [查看](https://gh-proxy.com/https://raw.githubusercontent.com/ttt789-ppo/gh-hosts-rewrite/main/rules/github-cdn.txt) |
 
 ## 出了白屏怎么查
 
