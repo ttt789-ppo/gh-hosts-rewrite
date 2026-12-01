@@ -5,16 +5,16 @@
 ||api.github.com^$dnsrewrite=20.205.243.168
 ||central.github.com^$dnsrewrite=140.82.112.22
 ||cloud.githubusercontent.com^$dnsrewrite=185.199.111.133
-||codeload.github.com^$dnsrewrite=20.247.166.65
+||codeload.github.com^$dnsrewrite=57.155.223.241
 ||desktop.githubusercontent.com^$dnsrewrite=185.199.111.133
 ||favicons.githubusercontent.com^$dnsrewrite=185.199.111.133
-||gist.github.com^$dnsrewrite=20.205.243.166
+||gist.github.com^$dnsrewrite=20.247.166.64
 /^github\.com$/$dnsrewrite=20.205.243.166
 ||github.githubassets.com^$dnsrewrite=185.199.111.215
-||live.github.com^$dnsrewrite=140.82.114.26
+||live.github.com^$dnsrewrite=140.82.113.25
 ||pipelines.actions.githubusercontent.com^$dnsrewrite=13.107.42.16
 ||raw.githubusercontent.com^$dnsrewrite=185.199.111.133
-||education.github.com^$dnsrewrite=140.82.113.21
+||education.github.com^$dnsrewrite=140.82.112.22
 # ------ github-cdn (23) ------
 ||raw.githubusercontent.com^$dnsrewrite=185.199.108.133
 ||objects.githubusercontent.com^$dnsrewrite=185.199.110.133
