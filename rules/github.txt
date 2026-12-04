@@ -1,17 +1,17 @@
 # source: github
 # AdGuard Home >= v0.107
 
-||alive.github.com^$dnsrewrite=140.82.112.26
+||alive.github.com^$dnsrewrite=140.82.113.25
 ||api.github.com^$dnsrewrite=20.205.243.168
-||central.github.com^$dnsrewrite=140.82.114.21
+||central.github.com^$dnsrewrite=140.82.113.21
 ||cloud.githubusercontent.com^$dnsrewrite=185.199.111.133
 ||codeload.github.com^$dnsrewrite=20.205.243.165
 ||desktop.githubusercontent.com^$dnsrewrite=185.199.111.133
 ||favicons.githubusercontent.com^$dnsrewrite=185.199.111.133
-||gist.github.com^$dnsrewrite=20.247.166.64
+||gist.github.com^$dnsrewrite=57.155.223.240
 /^github\.com$/$dnsrewrite=20.6.7.17
 ||github.githubassets.com^$dnsrewrite=185.199.110.215
 ||live.github.com^$dnsrewrite=140.82.114.26
 ||pipelines.actions.githubusercontent.com^$dnsrewrite=13.107.42.16
 ||raw.githubusercontent.com^$dnsrewrite=185.199.111.133
-||education.github.com^$dnsrewrite=140.82.114.21
+||education.github.com^$dnsrewrite=140.82.114.22

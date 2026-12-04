@@ -1,7 +1,7 @@
 [
  {
   "domain": "alive.github.com",
-  "answer": "140.82.112.26"
+  "answer": "140.82.113.25"
  },
  {
   "domain": "api.github.com",
@@ -9,7 +9,7 @@
  },
  {
   "domain": "central.github.com",
-  "answer": "140.82.114.21"
+  "answer": "140.82.113.21"
  },
  {
   "domain": "cloud.githubusercontent.com",
@@ -29,7 +29,7 @@
  },
  {
   "domain": "gist.github.com",
-  "answer": "20.247.166.64"
+  "answer": "57.155.223.240"
  },
  {
   "domain": "github.githubassets.com",
@@ -49,7 +49,7 @@
  },
  {
   "domain": "education.github.com",
-  "answer": "140.82.114.21"
+  "answer": "140.82.114.22"
  },
  {
   "domain": "raw.githubusercontent.com",
