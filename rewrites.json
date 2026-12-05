@@ -1,7 +1,7 @@
 [
  {
   "domain": "alive.github.com",
-  "answer": "140.82.114.26"
+  "answer": "140.82.112.25"
  },
  {
   "domain": "api.github.com",
@@ -9,31 +9,31 @@
  },
  {
   "domain": "central.github.com",
-  "answer": "140.82.112.21"
+  "answer": "140.82.113.21"
  },
  {
   "domain": "cloud.githubusercontent.com",
-  "answer": "185.199.109.133"
+  "answer": "185.199.110.133"
  },
  {
   "domain": "codeload.github.com",
-  "answer": "20.205.243.165"
+  "answer": "20.247.166.65"
  },
  {
   "domain": "desktop.githubusercontent.com",
-  "answer": "185.199.109.133"
+  "answer": "185.199.110.133"
  },
  {
   "domain": "favicons.githubusercontent.com",
-  "answer": "185.199.109.133"
+  "answer": "185.199.110.133"
  },
  {
   "domain": "gist.github.com",
-  "answer": "20.247.166.64"
+  "answer": "57.155.223.240"
  },
  {
   "domain": "github.githubassets.com",
-  "answer": "185.199.108.215"
+  "answer": "185.199.110.215"
  },
  {
   "domain": "live.github.com",
@@ -45,7 +45,7 @@
  },
  {
   "domain": "raw.githubusercontent.com",
-  "answer": "185.199.109.133"
+  "answer": "185.199.110.133"
  },
  {
   "domain": "education.github.com",
