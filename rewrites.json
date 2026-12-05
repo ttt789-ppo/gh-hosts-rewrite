@@ -1,7 +1,7 @@
 [
  {
   "domain": "alive.github.com",
-  "answer": "140.82.113.25"
+  "answer": "140.82.114.26"
  },
  {
   "domain": "api.github.com",
@@ -9,11 +9,11 @@
  },
  {
   "domain": "central.github.com",
-  "answer": "140.82.113.21"
+  "answer": "140.82.112.21"
  },
  {
   "domain": "cloud.githubusercontent.com",
-  "answer": "185.199.111.133"
+  "answer": "185.199.109.133"
  },
  {
   "domain": "codeload.github.com",
@@ -21,23 +21,23 @@
  },
  {
   "domain": "desktop.githubusercontent.com",
-  "answer": "185.199.111.133"
+  "answer": "185.199.109.133"
  },
  {
   "domain": "favicons.githubusercontent.com",
-  "answer": "185.199.111.133"
+  "answer": "185.199.109.133"
  },
  {
   "domain": "gist.github.com",
-  "answer": "57.155.223.240"
+  "answer": "20.247.166.64"
  },
  {
   "domain": "github.githubassets.com",
-  "answer": "185.199.110.215"
+  "answer": "185.199.108.215"
  },
  {
   "domain": "live.github.com",
-  "answer": "140.82.114.26"
+  "answer": "140.82.113.26"
  },
  {
   "domain": "pipelines.actions.githubusercontent.com",
@@ -45,11 +45,15 @@
  },
  {
   "domain": "raw.githubusercontent.com",
-  "answer": "185.199.111.133"
+  "answer": "185.199.109.133"
  },
  {
   "domain": "education.github.com",
-  "answer": "140.82.114.22"
+  "answer": "140.82.114.21"
+ },
+ {
+  "domain": "raw.githubusercontent.com",
+  "answer": "185.199.111.133"
  },
  {
   "domain": "raw.githubusercontent.com",
