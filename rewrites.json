@@ -1,7 +1,7 @@
 [
  {
   "domain": "alive.github.com",
-  "answer": "140.82.113.25"
+  "answer": "140.82.113.26"
  },
  {
   "domain": "api.github.com",
@@ -17,7 +17,7 @@
  },
  {
   "domain": "codeload.github.com",
-  "answer": "20.205.243.165"
+  "answer": "20.6.7.16"
  },
  {
   "domain": "desktop.githubusercontent.com",
@@ -29,15 +29,15 @@
  },
  {
   "domain": "gist.github.com",
-  "answer": "20.247.166.64"
+  "answer": "20.205.243.166"
  },
  {
   "domain": "github.githubassets.com",
-  "answer": "185.199.110.215"
+  "answer": "185.199.111.215"
  },
  {
   "domain": "live.github.com",
-  "answer": "140.82.113.25"
+  "answer": "140.82.113.26"
  },
  {
   "domain": "pipelines.actions.githubusercontent.com",
