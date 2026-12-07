@@ -3,7 +3,7 @@
 
 ||alive.github.com^$dnsrewrite=140.82.113.26
 ||api.github.com^$dnsrewrite=20.205.243.168
-||central.github.com^$dnsrewrite=140.82.113.21
+||central.github.com^$dnsrewrite=140.82.114.22
 ||cloud.githubusercontent.com^$dnsrewrite=185.199.110.133
 ||codeload.github.com^$dnsrewrite=20.6.7.16
 ||desktop.githubusercontent.com^$dnsrewrite=185.199.110.133
@@ -14,4 +14,4 @@
 ||live.github.com^$dnsrewrite=140.82.113.26
 ||pipelines.actions.githubusercontent.com^$dnsrewrite=13.107.42.16
 ||raw.githubusercontent.com^$dnsrewrite=185.199.110.133
-||education.github.com^$dnsrewrite=140.82.114.21
+||education.github.com^$dnsrewrite=140.82.113.21
