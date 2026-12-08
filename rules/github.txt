@@ -3,15 +3,15 @@
 
 ||alive.github.com^$dnsrewrite=140.82.114.25
 ||api.github.com^$dnsrewrite=20.205.243.168
-||central.github.com^$dnsrewrite=140.82.112.22
-||cloud.githubusercontent.com^$dnsrewrite=185.199.108.133
+||central.github.com^$dnsrewrite=140.82.114.21
+||cloud.githubusercontent.com^$dnsrewrite=185.199.109.133
 ||codeload.github.com^$dnsrewrite=20.247.166.65
-||desktop.githubusercontent.com^$dnsrewrite=185.199.108.133
-||favicons.githubusercontent.com^$dnsrewrite=185.199.108.133
-||gist.github.com^$dnsrewrite=20.6.7.17
-/^github\.com$/$dnsrewrite=20.247.166.64
-||github.githubassets.com^$dnsrewrite=185.199.109.215
-||live.github.com^$dnsrewrite=140.82.114.25
+||desktop.githubusercontent.com^$dnsrewrite=185.199.109.133
+||favicons.githubusercontent.com^$dnsrewrite=185.199.109.133
+||gist.github.com^$dnsrewrite=20.247.166.64
+/^github\.com$/$dnsrewrite=20.205.243.166
+||github.githubassets.com^$dnsrewrite=185.199.110.215
+||live.github.com^$dnsrewrite=140.82.112.26
 ||pipelines.actions.githubusercontent.com^$dnsrewrite=13.107.42.16
-||raw.githubusercontent.com^$dnsrewrite=185.199.108.133
-||education.github.com^$dnsrewrite=140.82.114.21
+||raw.githubusercontent.com^$dnsrewrite=185.199.109.133
+||education.github.com^$dnsrewrite=140.82.112.22
